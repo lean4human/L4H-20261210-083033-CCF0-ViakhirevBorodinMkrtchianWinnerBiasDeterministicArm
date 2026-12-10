@@ -24,6 +24,30 @@
           "value": "达到锐界的级联构造含有一个确定性臂。猜想问每个取等构型是否都必须有这样的臂。"
         }
       },
+      "review": {
+        "boundary_cases": "Theorem 3 concerns the normalized ratio for M at least two and positive total variance. The M = 2 edge is proved in Appendix D.5. An individual arm may have zero variance even when the total variance is positive.",
+        "correspondence": {
+          "conclusion": "One index in Fin M has its arm equal to zero almost surely under P. Centering forces the value of any almost surely constant arm to be zero.",
+          "correspondence": "Multiplying the attaining-ratio equality of Theorem 3 by the positive square root of V gives the equality premise word for word mathematically. The target specializes the paper's phrase deterministic arm to the centered almost surely zero form.",
+          "definitions": "The real arms are indexed by Fin M on a probability space. The finite pointwise maximum is implemented by sSup of the range. Its integral is the expected maximum, and the finite sum of Mathlib variances is V.",
+          "hypotheses": "M is at least two. Every arm belongs to L² and has zero integral, the family is mutually independent, V is positive, and the expected maximum equals the Theorem 3 constant times the square root of V.",
+          "reviewer": "site-review-pqQeFYDSxsTTL0yNajEo0qCjNrG1nNyAUwAYIk52Dvc",
+          "scope": "The implication quantifies over every admissible family, including the previously proved two-arm case. The paper establishes existence of an attaining cascade and poses general necessity. The general proof is credited to the cited TrureTuring declaration.",
+          "source_statement": "Section 7, p. 11 and Appendix D.5, p. 28 ask whether every equality configuration in Theorem 3 contains a deterministic arm. Theorem 3, p. 4 identifies the sharp coefficient, and Appendix E, p. 28 spells out the random-variable conventions."
+        },
+        "dependencies": "The target needs Mathlib probability measures, L², the real integral, indexed independence, variance, finite sums, supremum and the real square root. The proof PR applies the separately pinned TrureTuring declaration after unfolding its three named definitions and the target's local variance binding.",
+        "domains": "Each natural arm count M at least two determines a finite real-valued family on an arbitrary probability space in the paper's stated formalization convention. The pointwise range is finite and nonempty, so its supremum is its maximum.",
+        "evidence": {
+          "audit_sha256": "fcc5e404b4c8171eb715cd9dfb9ca11ea0921de88f982ea4bb08c3d4447f231f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b18010cdfe9effaea9b70c5245f622db654f5b1539502f5e413a883010f4ab29"
+        },
+        "nonvacuity": "Appendix D.5 constructs an attaining cascade with positive total variance for each M at least two. At M = 2, an independent fair random sign and a constant zero arm have total variance one and expected maximum one half, exactly the sharp bound.",
+        "preparer": "site-publication-8747a62bff28fa07515a617022512749b18a4f69",
+        "reviewer": "site-review-pqQeFYDSxsTTL0yNajEo0qCjNrG1nNyAUwAYIk52Dvc",
+        "source_sha256": "002df24d0b871bb3fdb6df06c0f3368911c284d3dafd3040fc04e407733b0da0",
+        "target_digest": "b614cc2601ce53a201e5379d43ea82f4cf5747a5ba027007ccacaee810654750"
+      },
       "source": {
         "authors": [
           "Ivan Viakhirev",
@@ -36,7 +60,7 @@
         "revision": "8747a62bff28fa07515a617022512749b18a4f69",
         "sha256": "002df24d0b871bb3fdb6df06c0f3368911c284d3dafd3040fc04e407733b0da0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b614cc2601ce53a201e5379d43ea82f4cf5747a5ba027007ccacaee810654750"
     }
   }
