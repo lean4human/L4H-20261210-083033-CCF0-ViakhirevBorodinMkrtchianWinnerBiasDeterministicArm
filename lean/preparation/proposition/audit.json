@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The restriction to M at least two ensures a nonempty finite range for the pointwise maximum and includes the paper's proved two-arm boundary.",
+      "clause": "probability-family",
+      "conclusion": "The eventual witness is drawn from the same Fin M that indexes the input family of arms.",
+      "definitions": "Fin M represents the M arm labels, while MeasurableSpace and IsProbabilityMeasure supply the probability-space data for real-valued random variables.",
+      "dependencies": "Appendix E explicitly uses arbitrary probability spaces and real arms indexed by Fin M. Mathlib supplies the corresponding measure structures.",
+      "hypotheses": "The arrow 2 ≤ M restricts the arm count and IsProbabilityMeasure P requires that the ambient measure has mass one.",
+      "nonvacuity": "On a finite cube with its probability measure, coordinate functions provide admissible independent real arm families. Appendix D.5 realizes the sharper equality premises.",
+      "quantifiers": "For every natural number M with 2 ≤ M, the declaration quantifies over the sample space, its measurable-space structure, the probability measure and the whole indexed family.",
+      "scope_and_credit": "The domain belongs to the independent-noise Theorem 3 in the authors' paper. Appendix E provides the formalization convention used by the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A constant zero arm remains independent of the others. The hypothesis permits different distributions for different arms.",
+      "clause": "mutual-independence",
+      "conclusion": "The necessity implication holds for independent families satisfying all the other equality and moment hypotheses.",
+      "definitions": "Lean iIndepFun is indexed independence for the family of real random variables with the usual measurable structure on the reals.",
+      "dependencies": "Appendix E names iIndepFun for this premise, and its interpretation uses the probability measure fixed earlier in the target.",
+      "hypotheses": "The hypothesis requires mutual independence, as specified for the independent-noise class of Theorem 3 and the paper's Appendix E.",
+      "nonvacuity": "The explicit cascade in Appendix D.5 uses independent two-point arms and a deterministic-zero arm on a product probability space.",
+      "quantifiers": "The independence premise is applied to the entire Fin M-indexed family under the ambient probability measure P.",
+      "scope_and_credit": "Mutual independence belongs to Theorem 3. Separate bounds for pairwise nonnegative covariance use their own constants and equality scopes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Individual arms with zero second moment are admitted. Over a probability measure, L² also gives L¹ and makes the real mean meaningful.",
+      "clause": "centered-square-integrable",
+      "conclusion": "The moment assumptions give finite variances and integrable arms. The centered condition identifies the deterministic value of the witness as zero.",
+      "definitions": "MemLp at exponent two packages almost-everywhere strong measurability and integrability of the squared absolute value. For real arms the squared absolute value is the square, and the integral is the mean.",
+      "dependencies": "The expectation uses the real integral against P. The moment hypotheses also ensure that the maximum of finitely many arms is integrable.",
+      "hypotheses": "Finite second moments and a zero integral for every arm are precisely the moment conditions stated for the random-variable formulation in Appendix E.",
+      "nonvacuity": "A fair random sign has mean zero and second moment one, and the constant zero arm also satisfies both moment conditions.",
+      "quantifiers": "Each moment condition is universally quantified over every arm in Fin M under the one ambient probability measure.",
+      "scope_and_credit": "Appendix E lists both L² and zero integral, and Theorem 3 states the mean-zero family in the paper's independent class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "V may be positive when some individual variances vanish. The case V = 0 lies outside the paper's normalized ratio.",
+      "clause": "positive-variance-sum",
+      "conclusion": "The same value V supplies the square-root scaling in the equality hypothesis that leads to the existential conclusion.",
+      "definitions": "ProbabilityTheory.variance gives the variance of each arm under P, and the Fin M sum implements V from the paper's setup.",
+      "dependencies": "The identification uses finite second moments, the same probability measure for every variance, and Theorem 3's normalization.",
+      "hypotheses": "The condition 0 < V is exactly the domain where the normalized ratio in Theorem 3 has a positive denominator.",
+      "nonvacuity": "Appendix D.5 computes V = M divided by 2(M − 1) for its cascade, which is positive throughout the arm-count domain.",
+      "quantifiers": "A single real V is defined by summing the variance over all arms in the already quantified finite family.",
+      "scope_and_credit": "Section 2 defines total noise variance as the sum of the arm variances, and Appendix E specifies the corresponding Mathlib variances.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "M at least two makes the finite pointwise maximum well defined and the denominator 2M positive. The same sharp formula applies at M = 2.",
+      "clause": "attaining-equality",
+      "conclusion": "An equality case of the expected maximum bound triggers the claimed existence of a deterministic arm.",
+      "definitions": "The integral is the expectation of the finite pointwise maximum. The product of the two real square roots uses the paper's coefficient and total variance.",
+      "dependencies": "The equality depends on the pointwise sSup of the finite range, the integral against P, the variance sum and Theorem 3's constant.",
+      "hypotheses": "Because V is positive, the paper's attaining-ratio equality is equivalent to the displayed equality after multiplication by the square root of V.",
+      "nonvacuity": "The D.5 attaining cascade realizes this exact equality for each arm count. Its positive variance makes the ratio and the displayed equality meaningful.",
+      "quantifiers": "The equality premise applies to an arbitrary admissible family at its own total variance, with the maximum ranging over every arm.",
+      "scope_and_credit": "Theorem 3 and Appendix D.5 establish sharpness and attainment. Section 7 and the D.5 remark pose the necessity question for all attaining families.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At M = 2 this is the paper's proved necessity result. The existential quantifier admits attaining families with a zero arm and requires no uniqueness assertion.",
+      "clause": "almost-sure-zero-arm",
+      "conclusion": "The conclusion is exactly an index in the original finite family whose random variable equals zero almost surely under the current P.",
+      "definitions": "An arm deterministic under P has an almost surely constant value. Its integral is that value because P has mass one, so centering gives zero.",
+      "dependencies": "The identification of the value as zero depends on zero integral and total probability one. The Lean conclusion uses Mathlib's almost-everywhere filter.",
+      "hypotheses": "The conclusion uses only the probability-space, independence, moment, positive total variance and sharp equality assumptions already audited.",
+      "nonvacuity": "The attaining cascade contains a deterministic-zero arm. For two arms, its fair sign plus zero instance also satisfies the exact equality.",
+      "quantifiers": "For each admissible attaining family there exists a single index i, and the almost-everywhere quantifier applies to that fixed arm's values.",
+      "scope_and_credit": "The paper's authors prove the two-arm case and conjecture general necessity. The cited fixed TrureTuring theorem proves the full frozen implication.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b18010cdfe9effaea9b70c5245f622db654f5b1539502f5e413a883010f4ab29",
+  "repository": "lean4human/L4H-20261210-083033-CCF0-ViakhirevBorodinMkrtchianWinnerBiasDeterministicArm",
+  "reviewer_operation": "site-review-pqQeFYDSxsTTL0yNajEo0qCjNrG1nNyAUwAYIk52Dvc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six anchored clauses account for the entire frozen statement. They cover an arbitrary probability space and finite real arm family with at least two arms, indexed mutual independence, square integrability and zero means, positive total variance, equality in the sharp expected-maximum bound, and existence of an almost surely zero arm. Theorem 3 and Appendix D.1 fix the normalized domain, Appendix E spells out the formal conventions, and §7 and Appendix D.5 identify equality implying deterministic-arm necessity as the source question. Determinism is almost sure, and the constant must be zero by centering. Appendix D.5 proves necessity for M = 2 and gives attaining configurations for every admissible M. The fixed TrureTuring declaration covers the whole implication and credits the general formal proof separately from the paper's result.",
+  "source_digest": "002df24d0b871bb3fdb6df06c0f3368911c284d3dafd3040fc04e407733b0da0",
+  "target_id": "proposition"
+}

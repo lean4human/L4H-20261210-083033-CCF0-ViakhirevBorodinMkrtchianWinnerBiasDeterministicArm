@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $M\\ge 2$ be an integer and let $Z_1,\\ldots,Z_M$ be mutually independent real random variables on a probability space $(\\Omega,\\mathcal{F},P)$.",
+      "id": "probability-family",
+      "lean_fragment": "∀ (M : ℕ), 2 ≤ M →\n    ∀ (Ω : Type) [_mΩ : MeasurableSpace Ω] (P : Measure Ω),\n      IsProbabilityMeasure P →\n      ∀ (Z : Fin M → Ω → ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "mutually independent real random variables",
+      "id": "mutual-independence",
+      "lean_fragment": "iIndepFun Z P →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume $\\mathbb{E}_P[Z_i]=0$ and $\\mathbb{E}_P[Z_i^2]<\\infty$ for every $i$.",
+      "id": "centered-square-integrable",
+      "lean_fragment": "(∀ i : Fin M, MemLp (Z i) 2 P) →\n        (∀ i : Fin M, (∫ ω, Z i ω ∂P) = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $V=\\sum_{i=1}^M\\operatorname{Var}_P(Z_i)$ and assume $V>0$.",
+      "id": "positive-variance-sum",
+      "lean_fragment": "let V : ℝ := ∑ i : Fin M, ProbabilityTheory.variance (Z i) P\n        0 < V →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose the expected maximum attains the sharp bound of Theorem 3.\n\n$$\\mathbb{E}_P\\!\\left[\\max_{1\\le i\\le M} Z_i\\right]=\\sqrt{\\frac{M-1}{2M}}\\sqrt V.$$",
+      "id": "attaining-equality",
+      "lean_fragment": "(∫ ω, sSup (Set.range (fun i : Fin M => Z i ω)) ∂P) =\n          Real.sqrt (((M : ℝ) - 1) / (2 * (M : ℝ))) * Real.sqrt V →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must there be an index $i\\in\\{1,\\ldots,M\\}$ for which $Z_i=0$ almost surely?",
+      "id": "almost-sure-zero-arm",
+      "lean_fragment": "∃ i : Fin M, ∀ᵐ ω ∂P, Z i ω = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8747a62bff28fa07515a617022512749b18a4f69",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the necessity of an almost surely zero arm whenever a mutually independent centered square-integrable family of at least two arms attains the sharp bound at positive total variance.",
+      "credit": "Ivan Viakhirev, Kirill Borodin and Grach Mkrtchian proposed general necessity in §7 and Appendix D.5 of arXiv:2610.31948v1 and proved the two-arm case. TrureTuring supplies the general formal result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The paper derives the sharp independent-noise ceiling for the expected maximum. Its attaining cascade contains a deterministic floor, raising the question whether every attaining family contains such an arm.",
+      "statement": "Let $M\\ge 2$ be an integer and let $Z_1,\\ldots,Z_M$ be mutually independent real random variables on a probability space $(\\Omega,\\mathcal{F},P)$. Assume $\\mathbb{E}_P[Z_i]=0$ and $\\mathbb{E}_P[Z_i^2]<\\infty$ for every $i$. Write $V=\\sum_{i=1}^M\\operatorname{Var}_P(Z_i)$ and assume $V>0$.\n\nSuppose the expected maximum attains the sharp bound of Theorem 3.\n\n$$\\mathbb{E}_P\\!\\left[\\max_{1\\le i\\le M} Z_i\\right]=\\sqrt{\\frac{M-1}{2M}}\\sqrt V.$$\n\nMust there be an index $i\\in\\{1,\\ldots,M\\}$ for which $Z_i=0$ almost surely?",
+      "title": "Viakhirev, Borodin and Mkrtchian’s deterministic-arm conjecture for winner’s bias"
+    },
+    "zh": {
+      "contribution": "冻结命题断言，任意至少两臂的相互独立、中心化且平方可积的实值随机变量族，在总方差为正并达到锐界时，必有一臂几乎处处为零。",
+      "credit": "Ivan Viakhirev、Kirill Borodin 和 Grach Mkrtchian 在 arXiv:2610.31948v1 第 7 节和附录 D.5 提出一般臂数的必要性猜想，并在附录证明两臂情形。一般臂数的形式化证明引自 TrureTuring 固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4。",
+      "motivation": "论文求出了独立噪声的期望最大值锐界。达到锐界的级联构造包含一个确定性下限臂，由此提出每个取等构型是否都必须含有确定性臂。",
+      "statement": "设 $M\\ge 2$ 为整数，$Z_1,\\ldots,Z_M$ 是概率空间 $(\\Omega,\\mathcal{F},P)$ 上相互独立的实值随机变量。对每个 $i$，假设 $\\mathbb{E}_P[Z_i]=0$ 且 $\\mathbb{E}_P[Z_i^2]<\\infty$。记 $V=\\sum_{i=1}^M\\operatorname{Var}_P(Z_i)$，并假设 $V>0$。\n\n假设期望最大值达到定理 3 的锐界。\n\n$$\\mathbb{E}_P\\!\\left[\\max_{1\\le i\\le M} Z_i\\right]=\\sqrt{\\frac{M-1}{2M}}\\sqrt V.$$\n\n是否必有某个 $i\\in\\{1,\\ldots,M\\}$ 使得 $Z_i=0$ 几乎处处成立？",
+      "title": "Viakhirev、Borodin 和 Mkrtchian 的赢家偏差确定性臂猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-083033-CCF0-ViakhirevBorodinMkrtchianWinnerBiasDeterministicArm",
+  "review_scope": {
+    "boundary_cases": "Theorem 3 concerns the normalized ratio for M at least two and positive total variance. The M = 2 edge is proved in Appendix D.5. An individual arm may have zero variance even when the total variance is positive.",
+    "correspondence": {
+      "conclusion": "One index in Fin M has its arm equal to zero almost surely under P. Centering forces the value of any almost surely constant arm to be zero.",
+      "correspondence": "Multiplying the attaining-ratio equality of Theorem 3 by the positive square root of V gives the equality premise word for word mathematically. The target specializes the paper's phrase deterministic arm to the centered almost surely zero form.",
+      "definitions": "The real arms are indexed by Fin M on a probability space. The finite pointwise maximum is implemented by sSup of the range. Its integral is the expected maximum, and the finite sum of Mathlib variances is V.",
+      "hypotheses": "M is at least two. Every arm belongs to L² and has zero integral, the family is mutually independent, V is positive, and the expected maximum equals the Theorem 3 constant times the square root of V.",
+      "reviewer": "site-review-pqQeFYDSxsTTL0yNajEo0qCjNrG1nNyAUwAYIk52Dvc",
+      "scope": "The implication quantifies over every admissible family, including the previously proved two-arm case. The paper establishes existence of an attaining cascade and poses general necessity. The general proof is credited to the cited TrureTuring declaration.",
+      "source_statement": "Section 7, p. 11 and Appendix D.5, p. 28 ask whether every equality configuration in Theorem 3 contains a deterministic arm. Theorem 3, p. 4 identifies the sharp coefficient, and Appendix E, p. 28 spells out the random-variable conventions."
+    },
+    "dependencies": "The target needs Mathlib probability measures, L², the real integral, indexed independence, variance, finite sums, supremum and the real square root. The proof PR applies the separately pinned TrureTuring declaration after unfolding its three named definitions and the target's local variance binding.",
+    "domains": "Each natural arm count M at least two determines a finite real-valued family on an arbitrary probability space in the paper's stated formalization convention. The pointwise range is finite and nonempty, so its supremum is its maximum.",
+    "nonvacuity": "Appendix D.5 constructs an attaining cascade with positive total variance for each M at least two. At M = 2, an independent fair random sign and a constant zero arm have total variance one and expected maximum one half, exactly the sharp bound.",
+    "preparer": "site-publication-8747a62bff28fa07515a617022512749b18a4f69",
+    "reviewer": "site-review-pqQeFYDSxsTTL0yNajEo0qCjNrG1nNyAUwAYIk52Dvc",
+    "source_sha256": "002df24d0b871bb3fdb6df06c0f3368911c284d3dafd3040fc04e407733b0da0",
+    "target_digest": "b614cc2601ce53a201e5379d43ea82f4cf5747a5ba027007ccacaee810654750"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ivan Viakhirev",
+      "Kirill Borodin",
+      "Grach Mkrtchian"
+    ],
+    "locator": "§7, “Limitations,” first paragraph (p. 11), and Appendix D.5, “Remark (conjecture)” (p. 28). The bound is stated in Theorem 3 (p. 4).",
+    "path": "README.md",
+    "prior_credit": "Viakhirev, Borodin and Mkrtchian prove necessity for M = 2 in Appendix D.5. The cited TrureTuring declaration proves the conjecture for every M ≥ 2.",
+    "revision": "8747a62bff28fa07515a617022512749b18a4f69",
+    "sha256": "002df24d0b871bb3fdb6df06c0f3368911c284d3dafd3040fc04e407733b0da0"
+  },
+  "source_digest": "002df24d0b871bb3fdb6df06c0f3368911c284d3dafd3040fc04e407733b0da0",
+  "sources": {
+    "README.md": {
+      "sha256": "002df24d0b871bb3fdb6df06c0f3368911c284d3dafd3040fc04e407733b0da0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory ProbabilityTheory\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ (M : ℕ), 2 ≤ M →\n    ∀ (Ω : Type) [_mΩ : MeasurableSpace Ω] (P : Measure Ω),\n      IsProbabilityMeasure P →\n      ∀ (Z : Fin M → Ω → ℝ),\n        (∀ i : Fin M, MemLp (Z i) 2 P) →\n        (∀ i : Fin M, (∫ ω, Z i ω ∂P) = 0) →\n        iIndepFun Z P →\n        let V : ℝ := ∑ i : Fin M, ProbabilityTheory.variance (Z i) P\n        0 < V →\n        (∫ ω, sSup (Set.range (fun i : Fin M => Z i ω)) ∂P) =\n          Real.sqrt (((M : ℝ) - 1) / (2 * (M : ℝ))) * Real.sqrt V →\n        ∃ i : Fin M, ∀ᵐ ω ∂P, Z i ω = 0\n",
+    "state": "preparing",
+    "target_digest": "b614cc2601ce53a201e5379d43ea82f4cf5747a5ba027007ccacaee810654750"
+  },
+  "target_id": "proposition"
+}
