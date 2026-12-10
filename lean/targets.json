@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-083033-CCF0-ViakhirevBorodinMkrtchianWinnerBiasDeterministicArm",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $M\\ge 2$ be an integer and let $Z_1,\\ldots,Z_M$ be mutually independent real random variables on a probability space $(\\Omega,\\mathcal{F},P)$. Assume $\\mathbb{E}_P[Z_i]=0$ and $\\mathbb{E}_P[Z_i^2]<\\infty$ for every $i$. Write $V=\\sum_{i=1}^M\\operatorname{Var}_P(Z_i)$ and assume $V>0$.\n\nSuppose the expected maximum attains the sharp bound of Theorem 3.\n\n$$\\mathbb{E}_P\\!\\left[\\max_{1\\le i\\le M} Z_i\\right]=\\sqrt{\\frac{M-1}{2M}}\\sqrt V.$$\n\nMust there be an index $i\\in\\{1,\\ldots,M\\}$ for which $Z_i=0$ almost surely?",
+          "title": "Viakhirev, Borodin and Mkrtchian’s deterministic-arm conjecture for winner’s bias",
+          "value": "The conjecture asks whether a deterministic arm is forced in every case of equality, as in the cascade that attains the sharp bound."
+        },
+        "zh": {
+          "statement": "设 $M\\ge 2$ 为整数，$Z_1,\\ldots,Z_M$ 是概率空间 $(\\Omega,\\mathcal{F},P)$ 上相互独立的实值随机变量。对每个 $i$，假设 $\\mathbb{E}_P[Z_i]=0$ 且 $\\mathbb{E}_P[Z_i^2]<\\infty$。记 $V=\\sum_{i=1}^M\\operatorname{Var}_P(Z_i)$，并假设 $V>0$。\n\n假设期望最大值达到定理 3 的锐界。\n\n$$\\mathbb{E}_P\\!\\left[\\max_{1\\le i\\le M} Z_i\\right]=\\sqrt{\\frac{M-1}{2M}}\\sqrt V.$$\n\n是否必有某个 $i\\in\\{1,\\ldots,M\\}$ 使得 $Z_i=0$ 几乎处处成立？",
+          "title": "Viakhirev、Borodin 和 Mkrtchian 的赢家偏差确定性臂猜想",
+          "value": "达到锐界的级联构造含有一个确定性臂。猜想问每个取等构型是否都必须有这样的臂。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ivan Viakhirev",
+          "Kirill Borodin",
+          "Grach Mkrtchian"
+        ],
+        "locator": "§7, “Limitations,” first paragraph (p. 11), and Appendix D.5, “Remark (conjecture)” (p. 28). The bound is stated in Theorem 3 (p. 4).",
+        "path": "README.md",
+        "prior_credit": "Viakhirev, Borodin and Mkrtchian prove necessity for M = 2 in Appendix D.5. The cited TrureTuring declaration proves the conjecture for every M ≥ 2.",
+        "revision": "8747a62bff28fa07515a617022512749b18a4f69",
+        "sha256": "002df24d0b871bb3fdb6df06c0f3368911c284d3dafd3040fc04e407733b0da0"
+      },
+      "state": "preparing",
+      "target_digest": "b614cc2601ce53a201e5379d43ea82f4cf5747a5ba027007ccacaee810654750"
+    }
+  }
 }
